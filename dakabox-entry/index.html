@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="DakaBox 无障碍任务入口">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>DakaBox 任务入口</title>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const task = (params.get('task') || 'attendance')
+        .toLowerCase()
+        .replace(/[^a-z0-9._-]/g, '')
+        .slice(0, 64) || 'attendance';
+      const name = (params.get('name') || '假勤状态检查').slice(0, 30);
+      const description = (params.get('description') || '运行 DakaBox 无障碍任务').slice(0, 100);
+      const startUrl = new URL('./', location.href);
+      startUrl.searchParams.set('task', task);
+      startUrl.searchParams.set('name', name);
+      startUrl.searchParams.set('description', description);
+      const manifest = {
+        id: `/dakabox-entry/${task}`,
+        name,
+        short_name: name,
+        description,
+        start_url: startUrl.href,
+        scope: '/dakabox-entry/',
+        display: 'standalone',
+        background_color: '#eff6ff',
+        theme_color: '#2563eb',
+        icons: [
+          { src: new URL('./icon-192.png', location.href).href, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+          { src: new URL('./icon-512.png', location.href).href, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+      window.entryConfig = { task, name, description, startUrl: startUrl.href };
+    })();
+  </script>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #eff6ff; color: #172554; }
+    main { width: min(92vw, 36rem); padding: 2rem; border-radius: 1.5rem; background: #fff; box-shadow: 0 18px 55px #1e3a8a24; }
+    .icon { width: 4.5rem; height: 4.5rem; border-radius: 1.15rem; display: grid; place-items: center; background: #2563eb; color: #fff; font-size: 2.25rem; }
+    h1 { margin: 1.25rem 0 .5rem; font-size: 1.75rem; }
+    p { margin: .5rem 0; line-height: 1.6; color: #475569; }
+    button, a.button { width: 100%; margin-top: 1rem; padding: .9rem 1rem; border: 0; border-radius: .75rem; font: inherit; font-weight: 650; text-align: center; text-decoration: none; cursor: pointer; }
+    #install { background: #2563eb; color: #fff; }
+    #open-app { display: block; background: #dbeafe; color: #1e40af; }
+    #state { margin-top: 1rem; font-size: .875rem; }
+    #task-marker { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="icon" aria-hidden="true">⚡</div>
+    <h1 id="name">DakaBox 任务入口</h1>
+    <p id="description">运行 DakaBox 无障碍任务</p>
+    <p>任务标识：<code id="task"></code></p>
+    <button id="install" hidden>安装为应用</button>
+    <a id="open-app" class="button" href="#">运行任务</a>
+    <p id="state">正在检查安装能力…</p>
+    <span id="task-marker" role="status"></span>
+  </main>
+  <script src="./main.js"></script>
+</body>
+</html>
