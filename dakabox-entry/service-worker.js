@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dakabox-entry-v2';
+const CACHE_NAME = 'dakabox-entry-v3';
 const ASSETS = [
   './',
   './index.html',
