@@ -11,8 +11,6 @@ document.title = name;
 nameElement.textContent = name;
 descriptionElement.textContent = description;
 taskElement.textContent = task;
-markerElement.textContent = `DAKABOX_TASK:${task}`;
-markerElement.setAttribute('aria-label', `DAKABOX_TASK:${task}`);
 openApp.href = `intent://run/${encodeURIComponent(task)}#Intent;scheme=dakabox;package=com.lipengzhou.dakabox;S.task=${encodeURIComponent(task)};end`;
 
 let installPrompt = null;
@@ -40,6 +38,17 @@ window.addEventListener('appinstalled', () => {
 
 if (matchMedia('(display-mode: standalone)').matches) {
   stateElement.textContent = '已从 WebAPK 启动，正在等待 DakaBox 执行任务…';
+  markerElement.textContent = `DAKABOX_TASK:${task}`;
+  markerElement.setAttribute('aria-label', `DAKABOX_TASK:${task}`);
+
+  // A resumed WebAPK may reuse its existing page and emit no initial accessibility event.
+  // Brief visible updates make every launch observable without continuously polling.
+  let heartbeat = 0;
+  const heartbeatTimer = setInterval(() => {
+    heartbeat += 1;
+    stateElement.textContent = `已从 WebAPK 启动，正在等待 DakaBox 执行任务… ${heartbeat}`;
+    if (heartbeat >= 12) clearInterval(heartbeatTimer);
+  }, 500);
 }
 
 if ('serviceWorker' in navigator) {
