@@ -51,9 +51,9 @@
     .icon { width: 4.5rem; height: 4.5rem; border-radius: 1.15rem; display: grid; place-items: center; background: #2563eb; color: #fff; font-size: 2.25rem; }
     h1 { margin: 1.25rem 0 .5rem; font-size: 1.75rem; }
     p { margin: .5rem 0; line-height: 1.6; color: #475569; }
-    button, a.button { width: 100%; margin-top: 1rem; padding: .9rem 1rem; border: 0; border-radius: .75rem; font: inherit; font-weight: 650; text-align: center; text-decoration: none; cursor: pointer; }
+    button { width: 100%; margin-top: 1rem; padding: .9rem 1rem; border: 0; border-radius: .75rem; font: inherit; font-weight: 650; text-align: center; cursor: pointer; }
     #install { background: #2563eb; color: #fff; }
-    #open-app { display: block; background: #dbeafe; color: #1e40af; }
+    #run-task { display: block; background: #dbeafe; color: #1e40af; }
     #state { margin-top: 1rem; font-size: .875rem; }
     #task-marker { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   </style>
@@ -65,7 +65,7 @@
     <p id="description">运行 DakaBox 无障碍任务</p>
     <p>任务标识：<code id="task"></code></p>
     <button id="install" hidden>安装为应用</button>
-    <a id="open-app" class="button" href="#">运行任务</a>
+    <button id="run-task" type="button">运行任务</button>
     <p id="state">正在检查安装能力…</p>
     <span id="task-marker" role="status"></span>
   </main>

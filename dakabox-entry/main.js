@@ -4,14 +4,17 @@ const descriptionElement = document.querySelector('#description');
 const taskElement = document.querySelector('#task');
 const markerElement = document.querySelector('#task-marker');
 const installButton = document.querySelector('#install');
-const openApp = document.querySelector('#open-app');
+const runTaskButton = document.querySelector('#run-task');
 const stateElement = document.querySelector('#state');
 
 document.title = name;
 nameElement.textContent = name;
 descriptionElement.textContent = description;
 taskElement.textContent = task;
-openApp.href = `intent://run/${encodeURIComponent(task)}#Intent;scheme=dakabox;package=com.lipengzhou.dakabox;S.task=${encodeURIComponent(task)};end`;
+const taskIntent = `intent://run/${encodeURIComponent(task)}#Intent;scheme=dakabox;package=com.lipengzhou.dakabox;S.task=${encodeURIComponent(task)};end`;
+runTaskButton.addEventListener('click', () => {
+  location.href = taskIntent;
+});
 
 let installPrompt = null;
 window.addEventListener('beforeinstallprompt', event => {
